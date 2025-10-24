@@ -55,7 +55,9 @@ class ColisModel {
         $historique = "Colis créé au statut Brouillon, " . date('d/m/Y H:i');
         $stmt = $mysqli->prepare("INSERT INTO colis (cree_par, numero_colis, ville_id, statut, historique, date_creation) VALUES (?, ?, ?, ?, ?, NOW())");
         $stmt->bind_param('issss', $client_id, $numero_colis, $ville, $statut, $historique);
-        if ($stmt->execute()) return $mysqli->insert_id;
+        if ($stmt->execute()) {
+            return $mysqli->insert_id;
+        }
         return false;
     }
 
